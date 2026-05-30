@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLO | The Black Collection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- GLOBAL VARIABLES (BLACK MOOD) --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #121212;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #25D366; /* WhatsApp Green */
+            --accent-insta: #E1306C; /* Insta Pink */
+            --border: #333;
+            --font-main: 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 10, 10, 0.95);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .nav-icons i {
+            font-size: 1.2rem;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-icons i:hover { color: var(--text-muted); }
+        
+        .cart-icon-wrapper { position: relative; }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--text-main);
+            color: var(--bg-color);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            display: none; /* Hidden until item added */
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            flex-direction: row;
+            min-height: 80vh;
+            padding: 0 5%;
+            align-items: center;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 80vh;
+            background: url('https://images.unsplash.com/photo-1625910513413-5fc45fc17e51?q=80&w=1000&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        /* Overlay for the "Instagram" vibe */
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        .hero-details {
+            flex: 1;
+            padding: 0 40px;
+        }
+
+        .hero-details h1 {
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* --- COLOR SELECTOR --- */
+        .color-selector {
+            margin-bottom: 30px;
+        }
+        
+        .color-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .colors {
+            display: flex;
+            gap: 15px;
+        }
+
+        .color-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .color-btn.active {
+            border-color: var(--text-main);
+            transform: scale(1.2);
+        }
+
+        /* Simulated Image Filter for Colors (CSS Only approach) */
+        .shirt-display {
+            transition: filter 0.3s;
+        }
+
+        /* --- ACTIONS --- */
+        .actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: 1px solid var(--text-main);
+            background: transparent;
+            color: var(--text-main);
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .btn.primary {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* --- INSTAGRAM MOOD GALLERY --- */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 5px;
+            padding: 50px 5%;
+        }
+
+        .insta-item {
+            height: 350px;
+            background-color: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            opacity: 0.7;
+        }
+
+        .insta-item:hover img {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .insta-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        /* --- ORDER TRACKING --- */
+        .tracking-section {
+            padding: 80px 5%;
+            border-top: 1px solid var(--border);
+            background: var(--card-bg);
+            text-align: center;
+        }
+
+        .tracking-form {
+            max-width: 500px;
+            margin: 20px auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .tracking-input {
+            flex: 1;
+            padding: 15px;
+            background: black;
+            border: 1px solid #333;
+            color: white;
+        }
+
+        /* --- CART MODAL --- */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 400px;
+            height: 100%;
+            background: var(--card-bg);
+            border-left: 1px solid var(--border);
+            z-index: 200;
+            transition: 0.4s;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.open { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .wa-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--accent);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .wa-float:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1);
+        }
+
+        /* --- OVERLAY --- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 150;
+            display: none;
+        }
+        .overlay.active { display: block; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; padding-top: 20px; }
+            .hero-image { width: 100%; height: 40vh; }
+            .hero-details { padding: 30px 0; }
+            .hero-details h1 { font-size: 2.5rem; }
+            .cart-modal { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">POLO.</div>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <div class="cart-icon-wrapper" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-image" id="mainImage">
+            <!-- Background image is set in CSS. This represents the shirt. -->
+        </div>
+        <div class="hero-details">
+            <p style="color: var(--accent-insta); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;">New Arrival</p>
+            <h1>Classic Black<br>Polo T-Shirt</h1>
+            <div class="price">$85.00</div>
+
+            <!-- COLOR SELECTOR -->
+            <div class="color-selector">
+                <div class="color-label">Select Color</div>
+                <div class="colors">
+                    <div class="color-btn active" style="background-color: #000;" onclick="selectColor('black', this)" title="Black"></div>
+                    <div class="color-btn" style="background-color: #3a4a5a;" onclick="selectColor('navy', this)" title="Navy"></div>
+                    <div class="color-btn" style="background-color: #800000;" onclick="selectColor('wine', this)" title="Wine"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn primary" onclick="addToCart()">Add to Cart</button>
+                <button class="btn"><i class="far fa-heart"></i> Save</button>
+            </div>
+            
+            <br><br>
+            <p style="color: #555; font-size: 0.9rem;">
+                Premium cotton blend. <br> Model is 6'1" wearing size M.
+            </p>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM MOOD GALLERY -->
+    <section class="insta-grid">
+        <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?q=80&w=800&auto=format&fit=crop" alt="Polo Style">
+            <div class="insta-overlay">
+                <i class="fab fa-instagram"></i> @PoloStore
+            </div>
+        </div>
+        <div class="insta-item">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="Polo Model">
+            <div class="insta-overlay">
+                <i class="fab fa-instagram"></
